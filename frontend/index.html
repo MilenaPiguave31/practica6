@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Grand Azure PMS – Sovereign Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-surface-variant": "#454652",
+          "surface-dim": "#dadada",
+          "on-tertiary-container": "#b6924c",
+          "background": "#f9f9f9",
+          "on-primary": "#ffffff",
+          "primary": "#000666",
+          "on-background": "#1a1c1c",
+          "surface-container-low": "#f3f3f3",
+          "secondary": "#775a19",
+          "error": "#ba1a1a",
+          "surface": "#f9f9f9",
+          "on-secondary-container": "#785a1a",
+          "secondary-fixed-dim": "#e9c176",
+          "inverse-primary": "#bdc2ff",
+          "surface-bright": "#f9f9f9",
+          "primary-fixed-dim": "#bdc2ff",
+          "secondary-fixed": "#ffdea5",
+          "surface-container-highest": "#e2e2e2",
+          "outline-variant": "#c6c5d4",
+          "on-surface": "#1a1c1c",
+          "surface-container-high": "#e8e8e8",
+          "on-error": "#ffffff",
+          "tertiary-container": "#402c00",
+          "surface-container": "#eeeeee",
+          "on-error-container": "#93000a",
+          "primary-fixed": "#e0e0ff",
+          "on-primary-fixed": "#000767",
+          "secondary-container": "#fed488",
+          "on-primary-container": "#8690ee",
+          "surface-tint": "#4c56af",
+          "error-container": "#ffdad6",
+          "surface-container-lowest": "#ffffff",
+          "outline": "#767683",
+          "primary-container": "#1a237e"
+        },
+        borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+        fontFamily: { headline: ["Inter"], body: ["Inter"], label: ["Inter"] }
+      }
+    }
+  }
+</script>
+<style>
+  body { font-family: 'Inter', sans-serif; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .glass-panel { background: rgba(255,255,255,0.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .screen { display: none; }
+  .screen.active { display: flex; }
+  .nav-item.active { background-color: #e8e8e8; }
+  .nav-item.active .nav-bar { opacity: 1; }
+  .nav-bar { width: 3px; background: #775a19; border-radius: 0 2px 2px 0; opacity: 0; transition: opacity .2s; }
+  .status-pill { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .pill-available  { background:#dcfce7; color:#166534; }
+  .pill-occupied   { background:#fee2e2; color:#991b1b; }
+  .pill-confirmed  { background:#dbeafe; color:#1e40af; }
+  .toast { position:fixed; bottom:24px; right:24px; padding:14px 20px; border-radius:10px; font-weight:600; font-size:14px; z-index:9999; box-shadow:0 8px 24px rgba(0,0,0,.15); transition: transform .3s, opacity .3s; }
+  .toast-success { background:#000666; color:#fff; }
+  .toast-error { background:#ba1a1a; color:#fff; }
+</style>
+</head>
+<body class="bg-surface text-on-background min-h-screen">
+
+<!-- ════════════════════ TOAST ════════════════════ -->
+<div id="toast" class="toast toast-success hidden" style="transform:translateY(20px);opacity:0;"></div>
+
+<!-- ════════════════════ LOGIN SCREEN ════════════════════ -->
+<div id="screen-login" class="screen active min-h-screen items-center justify-center p-4">
+  <main class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-xl shadow-[0_12px_32px_rgba(26,35,126,0.06)] bg-surface-container-lowest">
+    <!-- Left Branding -->
+    <section class="hidden lg:flex flex-col justify-between p-12 bg-primary relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10 pointer-events-none bg-gradient-to-br from-primary-container to-primary"></div>
+      <div class="relative z-10">
+        <h1 class="text-white text-3xl font-black tracking-widest uppercase">Sovereign Suite</h1>
+        <p class="text-primary-fixed-dim mt-4 max-w-xs font-light tracking-wide leading-relaxed">Elevando la gestión hotelera a través de la precisión editorial y la artesanía digital intuitiva.</p>
+      </div>
+      <div class="relative z-10 flex flex-col gap-6">
+        <div class="flex items-center gap-4">
+          <div class="h-[1px] w-12 bg-secondary"></div>
+          <span class="text-secondary text-xs font-bold tracking-[0.2em] uppercase">El Conserje Digital</span>
+        </div>
+        <blockquote class="text-white/80 italic font-light text-lg">"Un servicio impecable comienza tras bambalinas. Proporcionamos la autoridad silenciosa."</blockquote>
+      </div>
+    </section>
+    <!-- Right Form -->
+    <section class="flex flex-col justify-center p-8 md:p-16 bg-surface-container-lowest">
+      <div class="lg:hidden mb-12 flex justify-center">
+        <h1 class="text-primary text-2xl font-black tracking-widest uppercase">Sovereign Suite</h1>
+      </div>
+      <div class="max-w-md w-full mx-auto">
+        <header class="mb-10">
+          <h2 class="text-3xl font-bold tracking-tight text-on-surface mb-2">Bienvenido de nuevo</h2>
+          <p class="text-on-surface-variant font-light">Accede a tu panel de gestión para comenzar tu turno.</p>
+        </header>
+        <div id="login-error" class="hidden mb-4 p-3 rounded-lg bg-error-container text-on-error-container text-sm font-medium"></div>
+        <div class="space-y-6">
+          <div class="group relative">
+            <label class="block text-[10px] uppercase tracking-[0.1em] font-bold text-on-surface-variant mb-1" for="login-email">Correo electrónico</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-0 top-1/2 -translate-y-1/2 text-outline text-lg">mail</span>
+              <input id="login-email" class="block w-full bg-transparent border-0 border-b-2 border-surface-container-high py-3 pl-8 text-on-surface placeholder:text-outline/50 focus:ring-0 focus:border-secondary transition-all" placeholder="admin@grandazure.com" type="email"/>
+            </div>
+          </div>
+          <div class="group relative">
+            <label class="block text-[10px] uppercase tracking-[0.1em] font-bold text-on-surface-variant mb-1" for="login-password">Contraseña</label>
+            <div class="relative">
+              <span class="material-symbols-outlined absolute left-0 top-1/2 -translate-y-1/2 text-outline text-lg">lock</span>
+              <input id="login-password" class="block w-full bg-transparent border-0 border-b-2 border-surface-container-high py-3 pl-8 text-on-surface placeholder:text-outline/50 focus:ring-0 focus:border-secondary transition-all" placeholder="••••••••" type="password"/>
+            </div>
+          </div>
+          <div class="pt-4">
+            <button onclick="doLogin()" class="w-full bg-gradient-to-r from-primary to-primary-container text-white font-bold py-4 rounded-lg shadow-lg hover:shadow-xl transition-all active:scale-[0.98] flex justify-center items-center gap-2 group">
+              Iniciar sesión <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+            </button>
+          </div>
+        </div>
+        <div class="mt-8 text-center">
+          <p class="text-on-surface-variant text-sm">¿No tienes cuenta? <button onclick="showScreen('screen-register')" class="ml-1 font-bold text-primary hover:text-secondary transition-colors underline decoration-secondary/30 underline-offset-4">Regístrate</button></p>
+        </div>
+        <!-- Demo credentials -->
+        <div class="mt-6 p-4 bg-surface-container-low rounded-lg">
+          <p class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Acceso Demo</p>
+          <div class="grid grid-cols-2 gap-2 text-xs text-on-surface-variant">
+            <div><strong>Admin:</strong> admin@grandazure.com</div>
+            <div><strong>Pass:</strong> password123</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ════════════════════ REGISTER SCREEN ════════════════════ -->
+<div id="screen-register" class="screen min-h-screen items-center justify-center p-4">
+  <main class="w-full max-w-md bg-surface-container-lowest rounded-xl shadow-[0_12px_32px_rgba(26,35,126,0.06)] p-10">
+    <h2 class="text-2xl font-bold text-on-surface mb-1">Crear Cuenta</h2>
+    <p class="text-on-surface-variant text-sm mb-8">Únete al equipo Sovereign Suite</p>
+    <div id="register-error" class="hidden mb-4 p-3 rounded-lg bg-error-container text-on-error-container text-sm font-medium"></div>
+    <div class="space-y-5">
+      <div>
+        <label class="block text-[10px] uppercase tracking-[0.1em] font-bold text-on-surface-variant mb-1">Nombre completo</label>
+        <input id="reg-name" class="block w-full bg-surface-container-low border-0 border-b-2 border-surface-container-high py-3 px-4 text-on-surface focus:ring-0 focus:border-secondary transition-all rounded-t-lg" placeholder="Tu nombre" type="text"/>
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase tracking-[0.1em] font-bold text-on-surface-variant mb-1">Correo electrónico</label>
+        <input id="reg-email" class="block w-full bg-surface-container-low border-0 border-b-2 border-surface-container-high py-3 px-4 text-on-surface focus:ring-0 focus:border-secondary transition-all rounded-t-lg" placeholder="tu@email.com" type="email"/>
+      </div>
+      <div>
+        <label class="block text-[10px] uppercase tracking-[0.1em] font-bold text-on-surface-variant mb-1">Contraseña</label>
+        <input id="reg-password" class="block w-full bg-surface-container-low border-0 border-b-2 border-surface-container-high py-3 px-4 text-on-surface focus:ring-0 focus:border-secondary transition-all rounded-t-lg" placeholder="Mínimo 6 caracteres" type="password"/>
+      </div>
+      <button onclick="doRegister()" class="w-full bg-gradient-to-r from-primary to-primary-container text-white font-bold py-4 rounded-lg shadow-lg hover:shadow-xl transition-all">
+        Crear cuenta
+      </button>
+    </div>
+    <p class="mt-6 text-center text-sm text-on-surface-variant">¿Ya tienes cuenta? <button onclick="showScreen('screen-login')" class="font-bold text-primary hover:text-secondary underline-offset-4">Inicia sesión</button></p>
+  </main>
+</div>
+
+<!-- ════════════════════ APP SHELL ════════════════════ -->
+<div id="screen-app" class="screen min-h-screen flex">
+
+  <!-- SIDEBAR -->
+  <aside class="w-64 bg-surface-container-low flex flex-col min-h-screen sticky top-0">
+    <div class="px-6 py-8">
+      <h1 class="text-primary text-lg font-black tracking-widest uppercase">Sovereign Suite</h1>
+      <p class="text-on-surface-variant text-xs mt-1">Grand Azure PMS</p>
+    </div>
+    <nav class="flex-1 px-2 space-y-1" id="sidebar-nav">
+      <!-- Populated by JS based on role -->
+    </nav>
+    <div class="p-4 border-t border-surface-container-high">
+      <div class="flex items-center gap-3 p-3 rounded-lg bg-surface-container-lowest">
+        <div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white text-sm font-bold" id="user-avatar">?</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-semibold text-on-surface truncate" id="user-name">Usuario</p>
+          <p class="text-xs text-on-surface-variant truncate" id="user-role">Rol</p>
+        </div>
+        <button onclick="doLogout()" title="Cerrar sesión" class="text-on-surface-variant hover:text-error transition-colors">
+          <span class="material-symbols-outlined text-lg">logout</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 bg-surface overflow-auto">
+
+    <!-- ── DASHBOARD ── -->
+    <div id="view-dashboard" class="view-panel hidden p-8">
+      <h2 class="text-2xl font-bold text-on-surface mb-1">Panel Principal</h2>
+      <p class="text-on-surface-variant mb-8">Resumen operativo del hotel</p>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_12px_rgba(26,35,126,0.04)]">
+          <p class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-1">Habitaciones</p>
+          <p class="text-4xl font-black text-primary" id="stat-rooms">—</p>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_12px_rgba(26,35,126,0.04)]">
+          <p class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-1">Disponibles</p>
+          <p class="text-4xl font-black text-green-600" id="stat-available">—</p>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_12px_rgba(26,35,126,0.04)]">
+          <p class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-1">Reservas</p>
+          <p class="text-4xl font-black text-secondary" id="stat-bookings">—</p>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_12px_rgba(26,35,126,0.04)]">
+          <p class="text-xs uppercase tracking-widest text-on-surface-variant font-bold mb-1">Suministros</p>
+          <p class="text-4xl font-black text-primary-container" id="stat-supplies">—</p>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_12px_rgba(26,35,126,0.04)]">
+        <h3 class="font-bold text-on-surface mb-4">Reservas Recientes</h3>
+        <div id="dashboard-bookings-list" class="space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- ── ROOMS ── -->
+    <div id="view-rooms" class="view-panel hidden p-8">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h2 class="text-2xl font-bold text-on-surface mb-1">Gestión de Habitaciones</h2>
+          <p class="text-on-surface-variant">Administra el inventario de habitaciones</p>
+        </div>
+        <button onclick="openRoomModal()" id="btn-add-room" class="hidden bg-gradient-to-r from-primary to-primary-container text-white font-bold px-5 py-3 rounded-lg flex items-center gap-2 shadow-sm hover:shadow-md transition-all">
+          <span class="material-symbols-outlined">add</span> Nueva Habitación
+        </button>
+      </div>
+      <div id="rooms-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+
+    <!-- ── BOOKINGS ── -->
+    <div id="view-bookings" class="view-panel hidden p-8">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h2 class="text-2xl font-bold text-on-surface mb-1">Sistema de Reservas</h2>
+          <p class="text-on-surface-variant">Gestiona las reservas de huéspedes</p>
+        </div>
+        <button onclick="openBookingModal()" class="bg-gradient-to-r from-primary to-primary-container text-white font-bold px-5 py-3 rounded-lg flex items-center gap-2 shadow-sm hover:shadow-md transition-all">
+          <span class="material-symbols-outlined">add</span> Nueva Reserva
+        </button>
+      </div>
+      <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(26,35,126,0.04)]">
+        <table class="w-full">
+          <thead>
+            <tr class="bg-surface-container-low">
+              <th class="text-left px-6 py-4 text-xs uppercase tracking-widest font-bold text-on-surface-variant">Huésped</th>
+              <th class="text-left px-6 py-4 text-xs uppercase tracking-widest font-bold text-on-surface-variant">Habitación</th>
+              <th class="text-left px-6 py-4 text-xs uppercase tracking-widest font-bold text-on-surface-variant">Check-in</th>
+              <th class="text-left px-6 py-4 text-xs uppercase tracking-widest font-bold text-on-surface-variant">Check-out</th>
+              <th class="text-left px-6 py-4 text-xs uppercase tracking-widest font-bold text-on-surface-variant">Estado</th>
+              <th class="px-6 py-4"></th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── USERS ── -->
+    <div id="view-users" class="view-panel hidden p-8">
+      <h2 class="text-2xl font-bold text-on-surface mb-1">Gestión de Usuarios</h2>
+      <p class="text-on-surface-variant mb-8">Administra cuentas y permisos del sistema</p>
+      <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(26,35,126,0.04)]">
+        <table class="w-full">
+          <thead>
+            <tr class="bg-surface-container-low">
+              <th class="text-left px-6 py-4 text-xs uppercase tracking-widest font-bold text-on-surface-variant">Nombre</th>
+              <th class="text-left px-6 py-4 text-xs uppercase tracking-widest font-bold text-on-surface-variant">Email</th>
+              <th class="text-left px-6 py-4 text-xs uppercase tracking-widest font-bold text-on-surface-variant">Rol</th>
+              <th class="px-6 py-4"></th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── SUPPLIES ── -->
+    <div id="view-supplies" class="view-panel hidden p-8">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h2 class="text-2xl font-bold text-on-surface mb-1">Inventario & Proveedores</h2>
+          <p class="text-on-surface-variant">Control de suministros del hotel</p>
+        </div>
+        <button onclick="openSupplyModal()" class="bg-gradient-to-r from-primary to-primary-container text-white font-bold px-5 py-3 rounded-lg flex items-center gap-2 shadow-sm hover:shadow-md transition-all">
+          <span class="material-symbols-outlined">add</span> Agregar Suministro
+        </button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="supplies-grid"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ════════════════════ MODALS ════════════════════ -->
+
+<!-- Room Modal -->
+<div id="modal-room" class="fixed inset-0 hidden items-center justify-center z-50 p-4" style="background:rgba(0,6,102,.18);backdrop-filter:blur(4px)">
+  <div class="bg-surface-container-lowest rounded-xl p-8 w-full max-w-md shadow-2xl">
+    <h3 class="text-xl font-bold text-on-surface mb-6">Nueva Habitación</h3>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-xs uppercase tracking-widest font-bold text-on-surface-variant mb-1">Número</label>
+        <input id="room-number" type="number" class="w-full bg-surface-container-low border-b-2 border-surface-container-high py-3 px-4 rounded-t-lg focus:border-secondary focus:ring-0 transition-all" placeholder="101"/>
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-widest font-bold text-on-surface-variant mb-1">Tipo</label>
+        <select id="room-type" class="w-full bg-surface-container-low border-b-2 border-surface-container-high py-3 px-4 rounded-t-lg focus:border-secondary focus:ring-0 transition-all">
+          <option>Single</option><option>Double</option><option>Suite</option><option>Penthouse</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-widest font-bold text-on-surface-variant mb-1">Precio / noche ($)</label>
+        <input id="room-price" type="number" step="0.01" class="w-full bg-surface-container-low border-b-2 border-surface-container-high py-3 px-4 rounded-t-lg focus:border-secondary focus:ring-0 transition-all" placeholder="149.00"/>
+      </div>
+    </div>
+    <div class="flex gap-3 mt-8">
+      <button onclick="closeModal('modal-room')" class="flex-1 py-3 rounded-lg border border-outline-variant text-on-surface font-semibold hover:bg-surface-container-low transition-all">Cancelar</button>
+      <button onclick="saveRoom()" class="flex-1 py-3 rounded-lg bg-gradient-to-r from-primary to-primary-container text-white font-bold hover:shadow-lg transition-all">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div id="modal-booking" class="fixed inset-0 hidden items-center justify-center z-50 p-4" style="background:rgba(0,6,102,.18);backdrop-filter:blur(4px)">
+  <div class="bg-surface-container-lowest rounded-xl p-8 w-full max-w-md shadow-2xl">
+    <h3 class="text-xl font-bold text-on-surface mb-6">Nueva Reserva</h3>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-xs uppercase tracking-widest font-bold text-on-surface-variant mb-1">Habitación disponible</label>
+        <select id="booking-room" class="w-full bg-surface-container-low border-b-2 border-surface-container-high py-3 px-4 rounded-t-lg focus:border-secondary focus:ring-0 transition-all" id="booking-room-select"></select>
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-widest font-bold text-on-surface-variant mb-1">Check-in</label>
+        <input id="booking-checkin" type="date" class="w-full bg-surface-container-low border-b-2 border-surface-container-high py-3 px-4 rounded-t-lg focus:border-secondary focus:ring-0 transition-all"/>
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-widest font-bold text-on-surface-variant mb-1">Check-out</label>
+        <input id="booking-checkout" type="date" class="w-full bg-surface-container-low border-b-2 border-surface-container-high py-3 px-4 rounded-t-lg focus:border-secondary focus:ring-0 transition-all"/>
+      </div>
+    </div>
+    <div class="flex gap-3 mt-8">
+      <button onclick="closeModal('modal-booking')" class="flex-1 py-3 rounded-lg border border-outline-variant text-on-surface font-semibold hover:bg-surface-container-low transition-all">Cancelar</button>
+      <button onclick="saveBooking()" class="flex-1 py-3 rounded-lg bg-gradient-to-r from-primary to-primary-container text-white font-bold hover:shadow-lg transition-all">Reservar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Supply Modal -->
+<div id="modal-supply" class="fixed inset-0 hidden items-center justify-center z-50 p-4" style="background:rgba(0,6,102,.18);backdrop-filter:blur(4px)">
+  <div class="bg-surface-container-lowest rounded-xl p-8 w-full max-w-md shadow-2xl">
+    <h3 class="text-xl font-bold text-on-surface mb-6">Nuevo Suministro</h3>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-xs uppercase tracking-widest font-bold text-on-surface-variant mb-1">Nombre del suministro</label>
+        <input id="supply-name" type="text" class="w-full bg-surface-container-low border-b-2 border-surface-container-high py-3 px-4 rounded-t-lg focus:border-secondary focus:ring-0 transition-all" placeholder="Toallas de baño"/>
+      </div>
+      <div>
+        <label class="block text-xs uppercase tracking-widest font-bold text-on-surface-variant mb-1">Cantidad</label>
+        <input id="supply-qty" type="number" class="w-full bg-surface-container-low border-b-2 border-surface-container-high py-3 px-4 rounded-t-lg focus:border-secondary focus:ring-0 transition-all" placeholder="100"/>
+      </div>
+    </div>
+    <div class="flex gap-3 mt-8">
+      <button onclick="closeModal('modal-supply')" class="flex-1 py-3 rounded-lg border border-outline-variant text-on-surface font-semibold hover:bg-surface-container-low transition-all">Cancelar</button>
+      <button onclick="saveSupply()" class="flex-1 py-3 rounded-lg bg-gradient-to-r from-primary to-primary-container text-white font-bold hover:shadow-lg transition-all">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  Grand Azure PMS – Frontend Application Logic
+// ══════════════════════════════════════════════
+
+const API = '/api';
+let currentUser = null;
+let authToken = null;
+
+// ── Helpers ──────────────────────────────────
+
+/** Show a transient toast notification */
+function toast(msg, type = 'success') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = `toast toast-${type}`;
+  el.classList.remove('hidden');
+  el.style.transform = 'translateY(0)';
+  el.style.opacity = '1';
+  setTimeout(() => {
+    el.style.transform = 'translateY(20px)';
+    el.style.opacity = '0';
+    setTimeout(() => el.classList.add('hidden'), 300);
+  }, 3000);
+}
+
+/** Authenticated API fetch wrapper */
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}) };
+  const res = await fetch(API + path, { headers, ...opts });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Error en la solicitud');
+  return data;
+}
+
+/** Switch visible top-level screen */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/** Switch visible view panel inside the app shell */
+function showView(id) {
+  document.querySelectorAll('.view-panel').forEach(v => v.classList.add('hidden'));
+  document.getElementById('view-' + id).classList.remove('hidden');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll(`.nav-item[data-view="${id}"]`).forEach(n => n.classList.add('active'));
+}
+
+/** Open / close a modal */
+function openModal(id) { document.getElementById(id).classList.remove('hidden'); document.getElementById(id).style.display = 'flex'; }
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+// ── Auth ──────────────────────────────────────
+
+async function doLogin() {
+  const email = document.getElementById('login-email').value;
+  const password = document.getElementById('login-password').value;
+  const errEl = document.getElementById('login-error');
+  errEl.classList.add('hidden');
+  try {
+    const data = await api('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password })
+    });
+    authToken = data.token;
+    currentUser = data.user;
+    localStorage.setItem('pms_token', authToken);
+    localStorage.setItem('pms_user', JSON.stringify(currentUser));
+    initApp();
+  } catch (e) {
+    errEl.textContent = e.message;
+    errEl.classList.remove('hidden');
+  }
+}
+
+async function doRegister() {
+  const name = document.getElementById('reg-name').value;
+  const email = document.getElementById('reg-email').value;
+  const password = document.getElementById('reg-password').value;
+  const errEl = document.getElementById('register-error');
+  errEl.classList.add('hidden');
+  try {
+    await api('/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password }) });
+    toast('Cuenta creada. Por favor inicia sesión.');
+    showScreen('screen-login');
+  } catch (e) {
+    errEl.textContent = e.message;
+    errEl.classList.remove('hidden');
+  }
+}
+
+function doLogout() {
+  authToken = null;
+  currentUser = null;
+  localStorage.removeItem('pms_token');
+  localStorage.removeItem('pms_user');
+  showScreen('screen-login');
+}
+
+// ── App Init ─────────────────────────────────
+
+function initApp() {
+  document.getElementById('user-name').textContent = currentUser.name;
+  document.getElementById('user-role').textContent = currentUser.role_name;
+  document.getElementById('user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+
+  buildNav();
+  showScreen('screen-app');
+  showView('dashboard');
+  loadDashboard();
+}
+
+/** Build sidebar navigation based on role */
+function buildNav() {
+  const role = currentUser.role_name;
+  const nav = document.getElementById('sidebar-nav');
+
+  const items = [
+    { id: 'dashboard', icon: 'dashboard', label: 'Dashboard', roles: ['Administrator','Hotel Manager','Receptionist','Customer','Supplier'] },
+    { id: 'rooms',     icon: 'hotel',     label: 'Habitaciones', roles: ['Administrator','Hotel Manager','Receptionist','Customer'] },
+    { id: 'bookings',  icon: 'event_available', label: 'Reservas', roles: ['Administrator','Hotel Manager','Receptionist','Customer'] },
+    { id: 'users',     icon: 'group',     label: 'Usuarios', roles: ['Administrator','Hotel Manager'] },
+    { id: 'supplies',  icon: 'inventory', label: 'Inventario', roles: ['Administrator','Hotel Manager','Supplier'] },
+  ];
+
+  nav.innerHTML = items
+    .filter(i => i.roles.includes(role))
+    .map(i => `
+      <button data-view="${i.id}" onclick="showView('${i.id}'); loadView('${i.id}')"
+        class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all group">
+        <div class="nav-bar h-5 self-stretch rounded-full"></div>
+        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">${i.icon}</span>
+        <span class="text-sm font-medium text-on-surface-variant group-hover:text-on-surface transition-colors">${i.label}</span>
+      </button>
+    `).join('');
+
+  // Show add-room button only for admins/managers
+  if (['Administrator','Hotel Manager'].includes(role)) {
+    document.getElementById('btn-add-room').classList.remove('hidden');
+  }
+}
+
+function loadView(id) {
+  const map = { rooms: loadRooms, bookings: loadBookings, users: loadUsers, supplies: loadSupplies };
+  if (map[id]) map[id]();
+}
+
+// ── Dashboard ─────────────────────────────────
+
+async function loadDashboard() {
+  try {
+    const [rooms, bookings] = await Promise.all([
+      api('/rooms').catch(() => []),
+      api('/bookings').catch(() => []),
+    ]);
+    const supplies = await api('/supplies').catch(() => []);
+
+    document.getElementById('stat-rooms').textContent = rooms.length;
+    document.getElementById('stat-available').textContent = rooms.filter(r => r.is_available).length;
+    document.getElementById('stat-bookings').textContent = bookings.length;
+    document.getElementById('stat-supplies').textContent = supplies.length;
+
+    const list = document.getElementById('dashboard-bookings-list');
+    list.innerHTML = bookings.slice(0, 5).map(b => `
+      <div class="flex items-center justify-between py-3 border-b border-surface-container-low last:border-0">
+        <div>
+          <p class="font-semibold text-on-surface text-sm">${b.customer_name || 'Huésped'}</p>
+          <p class="text-xs text-on-surface-variant">Hab. ${b.room_number} · ${b.check_in_date} → ${b.check_out_date}</p>
+        </div>
+        <span class="status-pill pill-confirmed">Confirmada</span>
+      </div>
+    `).join('') || '<p class="text-on-surface-variant text-sm">No hay reservas recientes.</p>';
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+// ── Rooms ─────────────────────────────────────
+
+async function loadRooms() {
+  const grid = document.getElementById('rooms-grid');
+  grid.innerHTML = '<p class="text-on-surface-variant col-span-3">Cargando...</p>';
+  try {
+    const rooms = await api('/rooms');
+    grid.innerHTML = rooms.map(r => `
+      <div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_12px_rgba(26,35,126,0.04)]">
+        <div class="flex items-start justify-between mb-4">
+          <div>
+            <p class="text-xs uppercase tracking-widest font-bold text-on-surface-variant">${r.room_type}</p>
+            <p class="text-3xl font-black text-primary mt-1">${r.room_number}</p>
+          </div>
+          <span class="status-pill ${r.is_available ? 'pill-available' : 'pill-occupied'}">${r.is_available ? 'Disponible' : 'Ocupada'}</span>
+        </div>
+        <p class="text-2xl font-bold text-on-surface">$${parseFloat(r.room_price).toFixed(2)}<span class="text-sm font-normal text-on-surface-variant"> / noche</span></p>
+        ${['Administrator','Hotel Manager'].includes(currentUser.role_name) ? `
+        <div class="flex gap-2 mt-4">
+          <button onclick="toggleAvailability(${r.id}, ${r.is_available})" class="flex-1 text-xs font-bold py-2 rounded-lg border border-outline-variant hover:bg-surface-container-low transition-all">
+            ${r.is_available ? 'Marcar Ocupada' : 'Marcar Disponible'}
+          </button>
+          <button onclick="deleteRoom(${r.id})" class="p-2 rounded-lg text-error hover:bg-error-container transition-all">
+            <span class="material-symbols-outlined text-base">delete</span>
+          </button>
+        </div>` : ''}
+      </div>
+    `).join('');
+  } catch (e) {
+    grid.innerHTML = `<p class="text-error">${e.message}</p>`;
+  }
+}
+
+function openRoomModal() { openModal('modal-room'); }
+
+async function saveRoom() {
+  try {
+    await api('/rooms', {
+      method: 'POST',
+      body: JSON.stringify({
+        room_number: document.getElementById('room-number').value,
+        room_type: document.getElementById('room-type').value,
+        room_price: document.getElementById('room-price').value,
+      })
+    });
+    closeModal('modal-room');
+    toast('Habitación creada exitosamente.');
+    loadRooms();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function toggleAvailability(id, current) {
+  try {
+    await api(`/rooms/${id}/availability`, { method: 'PATCH', body: JSON.stringify({ is_available: !current }) });
+    toast('Disponibilidad actualizada.');
+    loadRooms();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function deleteRoom(id) {
+  if (!confirm('¿Eliminar esta habitación?')) return;
+  try {
+    await api(`/rooms/${id}`, { method: 'DELETE' });
+    toast('Habitación eliminada.');
+    loadRooms();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+// ── Bookings ──────────────────────────────────
+
+async function loadBookings() {
+  const tbody = document.getElementById('bookings-tbody');
+  tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-4 text-on-surface-variant">Cargando...</td></tr>';
+  try {
+    const bookings = await api('/bookings');
+    tbody.innerHTML = bookings.map(b => `
+      <tr class="hover:bg-surface-container-low transition-colors">
+        <td class="px-6 py-4 font-medium text-on-surface">${b.customer_name || '—'}</td>
+        <td class="px-6 py-4 text-on-surface-variant">Hab. ${b.room_number} – ${b.room_type}</td>
+        <td class="px-6 py-4 text-on-surface-variant">${b.check_in_date}</td>
+        <td class="px-6 py-4 text-on-surface-variant">${b.check_out_date}</td>
+        <td class="px-6 py-4"><span class="status-pill pill-confirmed">Confirmada</span></td>
+        <td class="px-6 py-4">
+          <button onclick="cancelBooking(${b.id})" class="text-error hover:bg-error-container p-1.5 rounded-lg transition-all" title="Cancelar reserva">
+            <span class="material-symbols-outlined text-base">cancel</span>
+          </button>
+        </td>
+      </tr>
+    `).join('') || '<tr><td colspan="6" class="px-6 py-4 text-on-surface-variant">No hay reservas.</td></tr>';
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-4 text-error">${e.message}</td></tr>`;
+  }
+}
+
+async function openBookingModal() {
+  const sel = document.getElementById('booking-room');
+  sel.innerHTML = '<option>Cargando...</option>';
+  openModal('modal-booking');
+  try {
+    const rooms = await api('/rooms?available=true');
+    sel.innerHTML = rooms.map(r => `<option value="${r.id}">Hab. ${r.room_number} – ${r.room_type} ($${r.room_price})</option>`).join('');
+  } catch (e) { sel.innerHTML = '<option>Error al cargar</option>'; }
+}
+
+async function saveBooking() {
+  try {
+    await api('/bookings', {
+      method: 'POST',
+      body: JSON.stringify({
+        room_id: document.getElementById('booking-room').value,
+        check_in_date: document.getElementById('booking-checkin').value,
+        check_out_date: document.getElementById('booking-checkout').value,
+      })
+    });
+    closeModal('modal-booking');
+    toast('Reserva creada exitosamente.');
+    loadBookings();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function cancelBooking(id) {
+  if (!confirm('¿Cancelar esta reserva?')) return;
+  try {
+    await api(`/bookings/${id}`, { method: 'DELETE' });
+    toast('Reserva cancelada. Habitación disponible.');
+    loadBookings();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+// ── Users ─────────────────────────────────────
+
+async function loadUsers() {
+  const tbody = document.getElementById('users-tbody');
+  tbody.innerHTML = '<tr><td colspan="4" class="px-6 py-4 text-on-surface-variant">Cargando...</td></tr>';
+  try {
+    const users = await api('/users');
+    const roleColors = {
+      'Administrator': 'bg-purple-100 text-purple-800',
+      'Hotel Manager': 'bg-blue-100 text-blue-800',
+      'Receptionist': 'bg-green-100 text-green-800',
+      'Customer': 'bg-yellow-100 text-yellow-800',
+      'Supplier': 'bg-orange-100 text-orange-800',
+    };
+    tbody.innerHTML = users.map(u => `
+      <tr class="hover:bg-surface-container-low transition-colors">
+        <td class="px-6 py-4 font-medium text-on-surface">${u.name}</td>
+        <td class="px-6 py-4 text-on-surface-variant">${u.email}</td>
+        <td class="px-6 py-4"><span class="status-pill ${roleColors[u.role_name] || ''}">${u.role_name}</span></td>
+        <td class="px-6 py-4">
+          ${currentUser.role_name === 'Administrator' && u.id !== currentUser.id ? `
+          <button onclick="deleteUser(${u.id})" class="text-error hover:bg-error-container p-1.5 rounded-lg transition-all">
+            <span class="material-symbols-outlined text-base">delete</span>
+          </button>` : ''}
+        </td>
+      </tr>
+    `).join('');
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="4" class="px-6 py-4 text-error">${e.message}</td></tr>`;
+  }
+}
+
+async function deleteUser(id) {
+  if (!confirm('¿Eliminar este usuario?')) return;
+  try {
+    await api(`/users/${id}`, { method: 'DELETE' });
+    toast('Usuario eliminado.');
+    loadUsers();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+// ── Supplies ──────────────────────────────────
+
+async function loadSupplies() {
+  const grid = document.getElementById('supplies-grid');
+  grid.innerHTML = '<p class="text-on-surface-variant">Cargando...</p>';
+  try {
+    const supplies = await api('/supplies');
+    grid.innerHTML = supplies.map(s => `
+      <div class="bg-surface-container-lowest rounded-xl p-6 shadow-[0_4px_12px_rgba(26,35,126,0.04)]">
+        <div class="flex items-start justify-between mb-3">
+          <span class="material-symbols-outlined text-secondary">inventory_2</span>
+          ${currentUser.role_name === 'Administrator' ? `
+          <button onclick="deleteSupply(${s.id})" class="text-error hover:bg-error-container p-1 rounded transition-all">
+            <span class="material-symbols-outlined text-sm">delete</span>
+          </button>` : ''}
+        </div>
+        <h3 class="font-bold text-on-surface mb-1">${s.name}</h3>
+        <p class="text-3xl font-black text-primary">${s.quantity}<span class="text-sm font-normal text-on-surface-variant ml-1">unidades</span></p>
+        <p class="text-xs text-on-surface-variant mt-2">Proveedor: ${s.supplier_name}</p>
+      </div>
+    `).join('') || '<p class="text-on-surface-variant">No hay suministros registrados.</p>';
+  } catch (e) {
+    grid.innerHTML = `<p class="text-error">${e.message}</p>`;
+  }
+}
+
+function openSupplyModal() { openModal('modal-supply'); }
+
+async function saveSupply() {
+  try {
+    await api('/supplies', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: document.getElementById('supply-name').value,
+        quantity: document.getElementById('supply-qty').value,
+        supplier_id: currentUser.id,
+      })
+    });
+    closeModal('modal-supply');
+    toast('Suministro registrado.');
+    loadSupplies();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function deleteSupply(id) {
+  if (!confirm('¿Eliminar este suministro?')) return;
+  try {
+    await api(`/supplies/${id}`, { method: 'DELETE' });
+    toast('Suministro eliminado.');
+    loadSupplies();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+// ── Bootstrap ─────────────────────────────────
+
+(function bootstrap() {
+  // Restore session from localStorage
+  const saved = localStorage.getItem('pms_token');
+  const savedUser = localStorage.getItem('pms_user');
+  if (saved && savedUser) {
+    authToken = saved;
+    currentUser = JSON.parse(savedUser);
+    initApp();
+  }
+
+  // Allow Enter key on login
+  document.getElementById('login-password').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+})();
+</script>
+</body>
+</html>
